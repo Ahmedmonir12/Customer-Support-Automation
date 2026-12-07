@@ -91,4 +91,4 @@ if __name__ == "__main__":
     with Pool(WORKERS) as pool:
         results=list(tqdm(pool.imap(generate_data, range(10)),total=10))
     rows = [row for batch in results for row in batch]
-    pd.DataFrame(rows).to_csv("data/preprocessed/customers.csv", index=False)
+    pd.DataFrame(rows).to_csv("data/processed/customers.csv", index=False)
